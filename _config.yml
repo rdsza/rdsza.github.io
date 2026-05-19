@@ -82,8 +82,7 @@ analytics:
 author:
   name             : "Raison Dsouza"
   avatar           : "6ee64a46.jpg"
-  bio              : "I'm an Assistant Scientist at the Morgridge Institute for Research and
-   I take a data-rich approach to understand protein conformational space and molecular dynamics."
+  bio              : "Machine learning methods for inverse problems in scientific imaging — manifold learning, low-SNR detection, and scalable systems for high-dimensional data."
   location         : "Madison, WI"
   employer         :
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"

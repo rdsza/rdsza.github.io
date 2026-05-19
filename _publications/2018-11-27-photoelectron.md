@@ -1,6 +1,7 @@
 ---
 title: "Oscillatory Photoelectron Signal of N-Methylmorpholine as a Test Case for the Algebraic-Diagrammatic Construction Method of Second Order"
 collection: publications
+category: earlier
 permalink: /publication/2018-11-27-photoelectron
 #excerpt: ''
 date: 2018-11-27

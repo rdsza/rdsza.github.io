@@ -15,8 +15,7 @@ redirect_from:
      ============================================================ -->
 
 <!-- PDF download available when files/cv.pdf is present -->
-{% capture cv_pdf %}{{ base_path }}/files/cv.pdf{% endcapture %}
-<a href="{{ cv_pdf }}" class="btn btn--info">Download CV (PDF)</a>
+<!--a href="{{ cv_pdf }}" class="btn btn--info">Download CV (PDF)</a>-->
 
 {% if site.data.cv.summary %}
 {{ site.data.cv.summary }}

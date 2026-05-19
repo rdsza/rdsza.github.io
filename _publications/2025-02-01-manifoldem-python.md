@@ -1,6 +1,7 @@
 ---
 title: "The ManifoldEM method for cryo-EM, a step-by-step breakdown accompanied by a modern Python implementation"
 collection: publications
+category: methods
 permalink: /publication/2025-02-01-manifoldem-python
 date: 2025-02-01
 venue: 'Acta Crystallographica Section D'

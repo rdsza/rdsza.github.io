@@ -1,0 +1,158 @@
+Raison Dsouza
+Raisondsouza9@gmail.com
+
+EDUCATION
+ 
+Max Planck Institute for Structure and Dynamics of Matter | University 
+of Hamburg									2015-2019
+Ph.D. Physics, magna cum laude
+Research Areas: Femtosecond and Quantum Chemistry, Protein Dynamics
+
+National Institute of Technology Karnataka				2013-2015
+M.Sc. Physics with distinction 						
+Areas of focus: Molecular dynamics, Statistical Physics
+
+St. Aloysius College, Mangalore University				2010-2013
+B.Sc. Natural Sciences with distinction 
+Areas of focus: Optic fibers, Spectroscopy, Numerical Analysis
+
+RESEARCH AND WORK EXPERIENCE
+ 
+Morgridge Institute for Research, Madison, WI                               March 2023 – Present
+Assistant Scientist
+Mentor: Dr. Timothy Grant
+Building computational tools to extract useful signal from noisy electron microscopy images of frozen cell sections using machine learning and computer vision
+
+University of Wisconsin, Milwaukee, WI                          October 2019 – February 2023
+BioXFEL Postdoctoral Fellow
+Mentor: Prof. Dr. Abbas Ourmazd & Prof. Dr. Peter Schwander
+Machine learning algorithms for extracting conformational heterogeneity of biomolecules from cryo-electron microscopy images.
+
+Max Planck Institute for the Structure and 
+Dynamics of Matter, Hamburg, Germany                 		Dec 2016 - Sept 2019
+Doctoral Researcher
+Advisor: Prof. Dr. R.J. Dwayne Miller
+Ab-Initio Theoretical Studies of molecular photochemistry: Revealing key reaction modes.
+
+Max Planck Institute for the 
+Structure and Dynamics of Matter, Hamburg, Germany                  Oct 2015 - Nov 2016
+Research Assistant 
+Advisor: Prof. Dr. Angel Rubio
+Effects on spin-orbit coupling on 2D transition metal dichalcogenides calculated using Time Dependent Density Functional Theory.
+
+
+JOURNAL PUBLICATIONS
+ 
+
+Ultrafast Signatures of Merocyanine Overcoming Steric Impedance in Crystalline Spiropyran
+Siddiqui K.M., Bittmann S.F., Hayes S.A., Krawczyk K.M., Sarracini A, Corthey G, Dsouza R and Miller RJD
+Nature Communications (2024) DOI: https://doi.org/10.1038/s41467-024-54992-7
+
+The ManifoldEM method for cryo-EM, a step-by-step breakdown accompanied by a
+modern Python implementation
+Ojha A.A., Blackwell R, Cruz-Chu E, Dsouza R, Astore M.A., Schwander P and Hanson
+S.M.
+Acta Crystallographica Section D (2025) DOI: https://doi.org/10.1107/S2059798325001469
+
+Conformational energy landscapes of proteins from cryo-EM snapshots: A benchmarking study
+Dsouza R, Mashayekhi G.M., Etemadpour R, Schwander P and Ourmazd A.
+Scientific Reports, 2023 DOI: https://doi.org/10.1038/s41598-023-28401-w
+
+Time-resolved crystallography reveals allosteric communication aligned with molecular breathing.
+Mehrabi P, Schulz EC, Dsouza R, H, Werkmeister HMM, Tellkamp F, Miller RJD, and Pai EF.
+Science, 2019. DOI: 10.1126/science.aaw9904
+
+Ultrafast ring-opening and solvent- dependent product relaxation of photochromic spironaphthopyran.
+Bittmann, SF, Dsouza R, Siddiqui KM, Hayes SA, Rossos A, Corthey G, Kochman M, Schwoerer H and Miller RJD
+Physical Chemistry Chemical Physics 2019. DOI: 10.1039/C9CP02950H
+
+Oscillatory photoelectron signal of N-methylmorpholine as a test case for the algebraic diagrammatic construction method of second order.
+Dsouza R, Cheng X., Li Z, Miller RJD, and Kochman M.
+Journal of Physical Chemistry A 2018, DOI: 10.1021/acs.jpca.8b10241
+
+
+TECHNICAL SKILLS
+Programming & Software Engineering
+•	Proficient in C++, Python, and MATLAB (2016–present)
+•	Experience with Git for version control and building reproducible applications using Docker
+•	Developed automated workflows, pipelines, and supporting scripts; maintain and document codebases
+Image Processing & Deep Learning
+•	Hands-on experience with OpenCV and PyTorch for image analysis and model development
+Cryo-EM & Computational Structural Biology
+•	Extensive experience in cryo-EM single-particle analysis using Relion, cryoSPARC, and cisTEM (active developer)
+•	Developed pipelines for simulating synthetic cryo-EM datasets
+•	Performed molecular simulations and structural modeling, including integration of cryo-EM data, free-energy calculations, and machine-learning–based analysis
+Data Science & Analysis
+•	Conducted exploratory data analysis across diverse experimental modalities, including X-ray emission spectroscopy and single-particle cryo-EM
+•	Built end-to-end processing workflows for large experimental datasets
+Molecular Modeling
+•	Developing Monte Carlo based Molecular dynamics simulations.
+Visualization
+•	Skilled in scientific visualization using Plotly, Chimera, VMD, MATLAB, and OpenVR
+SOFT SKILLS
+Mentorship/Scientific Outreach
+•	Mentored students from experimental backgrounds, enabling them to learn programming fundamentals and carry out independent statistical analyses
+•	Designed modules aimed at structural biology for high school students during the Morgridge Summer Camp (conducted yearly).
+CONFERENCE AND WORKSHOP PUBLICATIONS
+ 
+
+Microscopy and Microanalysis 2025, July 27-31, 2025 – Salt Lake City, UT, USA
+Speaker.
+Talk title “Rotational Quantization - A robust, improved analysis for particle identification in in-situ cryo-EM images”
+
+Chan Zuckerberg Imaging Institute CryoET Object Identification Workshop, April 1-4th, 2025 - Redwood City, CA, USA
+Poster Title: “Rotational Quantization - A robust, improved analysis for particle
+identification in single particle cryo-EM images”
+
+Microscopy and Microanalysis 2023, July 23-27, 203 – Minneapolis, MN, USA
+Short Course: “Conformational Heterogeneity in Cryo-EM Single Particle Analysis”
+
+Three-dimensional electron microscopy (Gordon Research Seminar/Conference) Oct 30-Nov 5, 2021 – Waterville, NH, USA
+Poster Title: “Biomolecular function from cryo-EM snapshots: A benchmarking study”
+
+7th Annual BioXFEL International conference January 24-28, 2020 – Puerto Rico, USA
+Poster Title: “High-Throughput Single-Particle Identification of XFEL Images using Nyström Extension”
+
+6th Banff Meeting on Structural Dynamics February 9-13, 2019 – Alberta, Canada
+Poster Title: “Excited-State Dynamics and Photochromism of Spironapthopyran Molecular Crystals”.
+
+Symposium “In Celebration of the Electron” November 14th, 2017 – MPSD, Hamburg
+Poster Title: “Using multi-projected environments for scientific visualization”.
+
+National Conference on Condensed Matter Physics and Applications [CMPA 2015], MIT Manipal Academy of Higher Education
+Poster: “Thermal & Tensile properties of Silicene modelled using Molecular Dynamics”.
+
+ACADEMIC SERVICE & OUTREACH
+ 
+Max Planck PhDNet (Doctoral network of the Max Planck Society) Representative (2018-2019)
+
+Volunteering
+	Committee member at UW-Madison Postdoctoral Association
+
+Public Outreach
+Designed, implemented, and set up Virtual Reality headsets for scientific data (molecular densities, dynamics trajectories), 
+-	Open Science Day, Hamburg, Germany (2018)
+-	Morgridge Summer Camp, Madison, WI (2023)
+
+Scientific Meetings
+	Organizer, IMPRS-UFAST technical courses (2018-2019)
+
+Mentorship
+	Shashwat Shastri, Comp. Science Undergrad, UW Madison (2024-Present)
+	Ashwath Kallam, Comp. Science Undergrad, UW Madison (2025-Present)
+	Adelle Markle, BioXFEL Summer student, UW Milwaukee
+	Sam Jafarri, Summer student, University of British Columbia, Canada
+
+GRANTS AND FELLOWSHIPS
+ 
+BioXFEL STC Scholarship, 2020-2022, NSF.
+IMPRS-UFAST Graduate Fellowship, 2015-2019, Max Planck Society.
+
+AWARDS
+ 
+Best poster award (2017) In Celebration of the electron
+INSPIRE Scholarship, 2010-2015, Department of Science and Technology, India
+
+LANGUAGES
+ 
+English (C1), German (B1), French (A2).

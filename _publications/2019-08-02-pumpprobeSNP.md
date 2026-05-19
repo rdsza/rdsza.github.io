@@ -1,6 +1,7 @@
 ---
 title: "Ultrafast ring-opening and solvent-dependent product relaxation of photochromic spironaphthopyran"
 collection: publications
+category: earlier
 permalink: /publication/2019-08-02-pumpprobeSNP
 #excerpt: 'Ultrafast dynamics study using UV-Vis Pump probe spectroscopy and excited state dynamics simulation using Surface Hopping algorithm'
 date: 2019-08-02

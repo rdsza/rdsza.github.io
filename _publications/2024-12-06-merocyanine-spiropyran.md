@@ -1,6 +1,7 @@
 ---
 title: "Ultrafast Signatures of Merocyanine Overcoming Steric Impedance in Crystalline Spiropyran"
 collection: publications
+category: applications
 permalink: /publication/2024-12-06-merocyanine-spiropyran
 date: 2024-12-06
 venue: 'Nature Communications'

@@ -1,6 +1,7 @@
 ---
 title: "Energy landscapes from cryo-EM snapshots: a benchmarking study"
 collection: publications
+category: methods
 permalink: /publication/2023-01-25-reports-energylandscape
 date: 2023-01-25
 venue: 'Scientific Reports, Nature Publishing, UK'

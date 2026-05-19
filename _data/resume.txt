@@ -1,0 +1,56 @@
+Raison Dsouza, PhD
+Madison, WI | Open to relocation to Heidelberg, Germany
+(414) 865-3152 | raisondsouza9@gmail.com | www.linkedin.com/in/raisondsouza/
+
+PROFESSIONAL SUMMARY
+Scientific workflows and research infrastructure developer experienced in building reproducible, scalable pipelines for complex biological datasets in HPC environments. Skilled in workflow integration, containerization, and scalable data structures that support standardized, FAIR-aligned research practices. Collaborative, researcher-facing developer focused on improving reliability and reducing technical friction across teams.
+
+SKILLS & EXPERTISE
+Scientific Workflows & Infrastructure: workflow interoperability, pipeline automation, workflow management (snakemake), Docker containerization, HDF5, Zarr chunked storage, Dask distributed computing, SLURM HPC workflows, metadata & data management (SQLite3)
+Programming & Software Engineering: Python, C++, Biopython, CUDA, R; modular development, CI/CD (GitHub Actions), Git/GitHub, testing and documentation practices.
+Scientific Domains: cryo-EM (cryoSPARC, RELION, cisTEM), bioinformatics (MSA), structural biology, molecular dynamics (GROMACS, NAMD), quantum chemistry (Gaussian, Q-Chem).
+Collaboration & Project Practices: Cross-disciplinary collaboration, mentoring, agile planning, Jira/Todoist, Slack.
+
+EXPERIENCE
+Assistant Scientist							       August 2023 – Present
+Morgridge Institute for Research, Madison, WI
+•	Developed and maintained scalable scientific workflows supporting cryo-EM data processing across HPC environments, improving reproducibility and usability for research teams.
+•	Contributed to architecture and modular development of the cisTEM platform, improving workflow robustness and maintainability.
+•	Designed containerized environments (Docker) to standardize execution and improve reproducibility across systems.
+•	Built interoperability workflows between RELION, cryoSPARC, and cisTEM to improve cross-platform integration.
+•	Implemented Zarr-based storage workflows enabling scalable, chunked data access and FAIR-aligned data organization.
+
+Postdoctoral Researcher 				      		     October 2019 – July 2023
+University of Wisconsin-Milwaukee, Milwaukee, WI
+•	Developed and maintained computational pipelines for large-scale cryo-EM analysis, improving reproducibility and efficiency.
+•	Designed high-performance data-processing workflows optimized for HPC environments.
+•	Collaborated with multidisciplinary researchers to adapt workflows to evolving scientific questions.
+
+Graduate Researcher				            September 2015 – September 2019
+Max Planck Institute for Structure and Dynamics of Matter, Hamburg, Germany
+•	Developed workflow wrappers integrating multiple quantum chemistry and molecular simulation packages, enabling standardized execution across tools.
+•	Designed data-management frameworks improving metadata consistency and cross-experiment comparability.
+•	Built Python pipelines for electron diffraction data processing and analysis.
+•	Developed automated analytical workflows for spectroscopy data processing.
+
+EDUCATION
+PhD – Computational Physics	                 		September 2015 – September 2019
+University of Hamburg, Hamburg, Germany
+
+MSc – Physics                                                                                           June 2013 – June 2015
+National Institute of Technology Karnataka, Surathkal, India
+
+BSc – Physical Sciences						        June 2010 – June 2013
+St. Aloysius College, Mangalore, India
+
+LANGUAGE
+English (C1), German (A2)
+
+SELECTED PUBLICATIONS
+Dsouza R, Mashayekhi G, Etemadpour R, Schwander P, Ourmazd A. Energy landscapes from cryo-EM snapshots: a benchmarking study. Scientific reports. 2023 Jan 25;13(1):1372.
+
+Ojha AA, Blackwell R, Cruz-Chú ER, Dsouza R, Astore MA, Schwander P, Hanson SM. The ManifoldEM method for cryo-EM: a step-by-step breakdown accompanied by a modern Python implementation. Biological Crystallography. 2025 Mar 1;81(3).
+
+CERTIFICATIONS:
+Genomic Data Science Specialization (2021), Johns Hopkins University
+

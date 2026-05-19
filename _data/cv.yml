@@ -11,12 +11,14 @@
 # Professional Summary
 # ---------------------------------------------------------------------------
 summary: >-
-  Scientific workflows and research infrastructure developer experienced in
-  building reproducible, scalable pipelines for complex biological datasets in
-  HPC environments. Skilled in workflow integration, containerization, and
-  scalable data structures that support standardized, FAIR-aligned research
-  practices. Collaborative, researcher-facing developer focused on improving
-  reliability and reducing technical friction across teams.
+  Machine learning researcher developing methods for inverse problems in
+  scientific imaging — manifold learning and spectral methods for recovering
+  low-dimensional structure from noisy high-dimensional data, matched-filter
+  and learned detection for rare-event identification at low signal-to-noise,
+  and scalable ML systems for terabyte-scale experimental datasets. Published
+  in Science, Scientific Reports, and Acta Crystallographica D; active
+  developer on open-source ML/CV software used by the cryo-EM community
+  (cisTEM, ManifoldEM Python).
 
 # ---------------------------------------------------------------------------
 # Education
@@ -44,83 +46,88 @@ experience:
   - title: "Assistant Scientist"
     dates: "August 2023 – Present"
     institution: "Morgridge Institute for Research, Madison, WI"
-    description: "Building computational tools to extract useful signal from noisy electron microscopy images of frozen cell sections using machine learning and computer vision."
+    description: "Method development for low-SNR detection and ML-based analysis of cryo-EM imaging data."
     supervisor: "Dr. Timothy Grant"
     highlights:
-      - "Developed and maintained scalable scientific workflows supporting cryo-EM data processing across HPC environments, improving reproducibility and usability for research teams."
-      - "Contributed to architecture and modular development of the cisTEM platform, improving workflow robustness and maintainability."
-      - "Designed containerized environments (Docker) to standardize execution and improve reproducibility across systems."
-      - "Built interoperability workflows between RELION, cryoSPARC, and cisTEM to improve cross-platform integration."
-      - "Implemented Zarr-based storage workflows enabling scalable, chunked data access and FAIR-aligned data organization."
+      - "Developing the 2D Template Matching (2DTM) method in cisTEM: matched-filter detection of macromolecular complexes over the joint space of position, orientation (SO(3)), and defocus, with calibrated peak-statistics significance."
+      - "Designed rotational quantization schemes to reduce 2DTM search-space cost while preserving detection sensitivity (presented at Microscopy & Microanalysis 2025 and CZ Imaging Institute CryoET Workshop 2025)."
+      - "Active developer on the open-source cisTEM platform, contributing to GPU-accelerated CV/ML modules used by the cryo-EM community."
+      - "Built scalable systems (Zarr chunked storage, Snakemake workflows on SLURM, Docker containers) that make ML at terabyte scale practical for in-situ cryo-EM datasets."
+      - "Implemented interoperability layers between RELION, cryoSPARC, and cisTEM, enabling cross-platform method comparison and benchmarking."
 
   - title: "BioXFEL Postdoctoral Fellow"
     dates: "October 2019 – July 2023"
     institution: "University of Wisconsin-Milwaukee, Milwaukee, WI"
-    description: "Machine learning algorithms for extracting conformational heterogeneity of biomolecules from cryo-electron microscopy images."
+    description: "Manifold learning and spectral methods for recovering conformational dynamics from cryo-EM snapshots."
     supervisor: "Prof. Dr. Abbas Ourmazd & Prof. Dr. Peter Schwander"
     highlights:
-      - "Developed and maintained computational pipelines for large-scale cryo-EM analysis, improving reproducibility and efficiency."
-      - "Designed high-performance data-processing workflows optimized for HPC environments."
-      - "Collaborated with multidisciplinary researchers to adapt workflows to evolving scientific questions."
+      - "Developed diffusion-map and density-corrected kernel methods for recovering free-energy landscapes from noisy 2D cryo-EM projections — disentangling conformational from rotational degrees of freedom on group-quotient manifolds."
+      - "First-author benchmarking study (Scientific Reports, 2023) establishing the conditions under which manifold-learning-based energy landscapes faithfully recover ground-truth biomolecular dynamics."
+      - "Co-author on the modern ManifoldEM Python implementation (Acta Crystallographica D, 2025), making the method reproducible and accessible to the broader structural biology community."
+      - "Designed end-to-end pipelines for million-particle cryo-EM analysis on HPC clusters."
 
   - title: "Graduate Researcher / Doctoral Researcher"
     dates: "September 2015 – September 2019"
     institution: "Max Planck Institute for the Structure and Dynamics of Matter, Hamburg, Germany"
-    description: "Ab-Initio Theoretical Studies of molecular photochemistry: Revealing key reaction modes."
+    description: "Ab initio quantum chemistry and ultrafast molecular dynamics; computational pipelines for spectroscopy and electron diffraction."
     supervisor: "Prof. Dr. R.J. Dwayne Miller & Prof. Dr. Angel Rubio"
     highlights:
-      - "Developed workflow wrappers integrating multiple quantum chemistry and molecular simulation packages, enabling standardized execution across tools."
-      - "Designed data-management frameworks improving metadata consistency and cross-experiment comparability."
-      - "Built Python pipelines for electron diffraction data processing and analysis."
-      - "Developed automated analytical workflows for spectroscopy data processing."
-      - "Studied effects of spin-orbit coupling on 2D transition metal dichalcogenides using TD-DFT (under Prof. Dr. Angel Rubio, 2015–2016)."
+      - "Ph.D. dissertation (magna cum laude) on ab initio modeling of ultrafast photochemistry and nuclear wavepacket dynamics."
+      - "Built Python pipelines for electron diffraction and X-ray emission spectroscopy data processing."
+      - "Developed workflow wrappers integrating multiple quantum chemistry and molecular simulation packages."
+      - "Studied spin-orbit coupling in 2D transition metal dichalcogenides using TD-DFT (with Prof. Dr. Angel Rubio, 2015–2016)."
 
 # ---------------------------------------------------------------------------
 # Skills
 # ---------------------------------------------------------------------------
 skills:
-  - name: "Scientific Workflows & Infrastructure"
+  - name: "Machine Learning & Computer Vision"
     items:
-      - "Workflow management (Snakemake), pipeline automation"
-      - "Docker containerization, CI/CD (GitHub Actions)"
-      - "HDF5, Zarr chunked storage, Dask distributed computing"
-      - "SLURM HPC workflows, metadata & data management (SQLite3)"
-      - "FAIR-aligned data organization and reproducibility practices"
+      - "Manifold learning, diffusion maps, spectral methods, density-corrected kernels"
+      - "Matched-filter and template-based detection; signal processing in low-SNR regimes"
+      - "Deep learning frameworks: PyTorch, OpenCV"
+      - "Group-equivariant / rotationally invariant feature design (SO(2), SO(3))"
+      - "Dimensionality reduction, embedding methods, clustering on non-Euclidean spaces"
+      # TODO: add specific architectures you have hands-on experience with
+      # (e.g. CNNs, autoencoders, U-Nets, contrastive/self-supervised, score-based / diffusion models)
+      # and benchmarking practices (cross-validation, ablations) if applicable.
+
+  - name: "Data Science & Statistical Analysis"
+    items:
+      - "Exploratory data analysis on large experimental datasets (cryo-EM, XES, electron diffraction)"
+      - "End-to-end ML pipelines from raw experimental data to published result"
+      - "Free-energy / landscape estimation from sampled snapshots"
+      - "Calibrated detection statistics and significance thresholds"
 
   - name: "Programming & Software Engineering"
     items:
-      - "Python, C++, MATLAB, R, Biopython, CUDA"
-      - "Git/GitHub, modular development, testing and documentation"
+      - "Python (primary), C++, CUDA, MATLAB, R"
+      - "Git/GitHub, modular package design, testing, documentation"
+      - "Open-source contributor: cisTEM (active developer), ManifoldEM Python (co-author)"
 
-  - name: "Image Processing & Deep Learning"
+  - name: "Scalable Systems & HPC"
     items:
-      - "OpenCV and PyTorch for image analysis and model development"
+      - "Workflow orchestration: Snakemake, GitHub Actions CI/CD"
+      - "Chunked array storage: Zarr, HDF5; distributed compute with Dask"
+      - "SLURM HPC scheduling; GPU-accelerated pipelines"
+      - "Docker containerization for reproducible execution"
 
   - name: "Cryo-EM & Computational Structural Biology"
     items:
       - "Single-particle analysis: RELION, cryoSPARC, cisTEM (active developer)"
-      - "Synthetic cryo-EM dataset simulation pipelines"
+      - "2D template matching (2DTM); in-situ particle detection"
+      - "Synthetic dataset simulation for benchmarking"
       - "Bioinformatics: multiple sequence alignment (MSA)"
 
   - name: "Molecular Modeling & Simulation"
     items:
       - "Molecular dynamics: GROMACS, NAMD, Monte Carlo methods"
-      - "Quantum chemistry: Gaussian, Q-Chem"
-      - "Free-energy calculations, ML-based structural analysis"
-
-  - name: "Data Science & Analysis"
-    items:
-      - "Exploratory data analysis (X-ray emission spectroscopy, single-particle cryo-EM)"
-      - "End-to-end processing workflows for large experimental datasets"
+      - "Quantum chemistry: Gaussian, Q-Chem, TD-DFT"
+      - "Free-energy calculations"
 
   - name: "Visualization"
     items:
-      - "Plotly, Chimera, VMD, MATLAB, OpenVR"
-
-  - name: "Collaboration & Project Practices"
-    items:
-      - "Cross-disciplinary collaboration, mentoring"
-      - "Agile planning, Jira/Todoist, Slack"
+      - "Plotly, matplotlib, Chimera/ChimeraX, VMD, MATLAB, OpenVR"
 
 # ---------------------------------------------------------------------------
 # Conferences & Workshops
@@ -178,41 +185,60 @@ conferences:
 # Academic Service & Outreach
 # ---------------------------------------------------------------------------
 service:
+  # TODO: Reviewing — list any journals/conferences you have reviewed for.
+  # CS/DS/ML faculty searches weight this heavily. Examples to add if true:
+  #   - role: "Peer Reviewer"
+  #     dates: "2023–Present"
+  #     description: "Journal of Structural Biology; IUCrJ; Acta Crystallographica D; [add ML venues if applicable: NeurIPS, ICML, MICCAI, IEEE TMI]"
+
+  - role: "Committee member, UW-Madison Postdoctoral Association"
+    dates: ""
+    description: ""
+
   - role: "Max Planck PhDNet Representative"
     dates: "2018–2019"
     description: "Doctoral network of the Max Planck Society"
-
-  - role: "Committee member"
-    dates: ""
-    description: "UW-Madison Postdoctoral Association"
-
-  - role: "Public Outreach – Virtual Reality"
-    dates: "2018, 2023"
-    description: "Designed, implemented, and set up VR headsets for scientific data visualization at Open Science Day (Hamburg, 2018) and Morgridge Summer Camp (Madison, 2023)"
 
   - role: "Organizer, IMPRS-UFAST technical courses"
     dates: "2018–2019"
     description: ""
 
+  - role: "Public Outreach – Virtual Reality"
+    dates: "2018, 2023"
+    description: "Designed and deployed VR-based scientific data visualization at Open Science Day (Hamburg, 2018) and Morgridge Summer Camp (Madison, 2023)."
+
 # ---------------------------------------------------------------------------
 # Mentorship
 # ---------------------------------------------------------------------------
 mentorship:
+  # TODO: For each mentee, add a one-line "project + outcome" — this is what
+  # search committees use to judge advising readiness. e.g.:
+  #   project: "GPU-accelerated rotational-quantization kernels for 2DTM"
+  #   outcome: "Co-author on M&M 2025 talk; continuing for honors thesis"
+
   - name: "Shashwat Shastri"
     role: "Comp. Science Undergrad, UW Madison"
     dates: "2024–Present"
+    # project: ""
+    # outcome: ""
 
   - name: "Ashwath Kallam"
     role: "Comp. Science Undergrad, UW Madison"
     dates: "2025–Present"
+    # project: ""
+    # outcome: ""
 
   - name: "Adelle Markle"
     role: "BioXFEL Summer student, UW Milwaukee"
     dates: ""
+    # project: ""
+    # outcome: ""
 
   - name: "Sam Jafarri"
     role: "Summer student, University of British Columbia, Canada"
     dates: ""
+    # project: ""
+    # outcome: ""
 
   - name: "High School Students"
     role: "Structural biology modules, Morgridge Summer Camp"
