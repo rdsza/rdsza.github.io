@@ -7,13 +7,11 @@
 #   make new-pub        — Scaffold a new publication
 #   make new-talk       — Scaffold a new talk
 #   make new-teaching   — Scaffold a new teaching entry
-#   make generate-pubs  — Regenerate publications from TSV
-#   make generate-talks — Regenerate talks from TSV
 #   make build          — Build the site for production
 #   make clean          — Remove generated site files
 # ==============================================================================
 
-.PHONY: serve build clean new-post new-pub new-talk new-teaching generate-pubs generate-talks
+.PHONY: serve build clean new-post new-pub new-talk new-teaching
 
 # ---------------------------------------------------------------------------
 # Local Development
@@ -83,14 +81,3 @@ new-teaching:
 	    _templates/teaching.md > "$$file"; \
 	echo "✓ Created $$file"
 
-# ---------------------------------------------------------------------------
-# Markdown Generators (from TSV data)
-# ---------------------------------------------------------------------------
-
-generate-pubs:
-	cd markdown_generator && python publications.py
-	@echo "✓ Regenerated publications from TSV"
-
-generate-talks:
-	cd markdown_generator && python talks.py
-	@echo "✓ Regenerated talks from TSV"
