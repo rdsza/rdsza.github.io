@@ -43,7 +43,7 @@ const rendered = await Promise.all(
       </p>
 
       <nav class="toc" aria-label="On this page">
-        <a href="#vision">Research vision</a>
+        <a href="#program">Research program</a>
         {
           themes.map((t) => (
             <a href={`#${t.id}`}>{t.data.shortTitle ?? t.data.title}</a>
@@ -52,11 +52,11 @@ const rendered = await Promise.all(
       </nav>
     </header>
 
-    <!-- ============== RESEARCH VISION ============== -->
-    <section class="vision" id="vision">
+    <!-- ============== RESEARCH PROGRAM ============== -->
+    <section class="vision" id="program">
       <div class="vision__inner">
-        <p class="eyebrow">Research vision</p>
-        <h2>Reading the molecular machinery of cells directly from their images</h2>
+        <p class="eyebrow">Research program</p>
+        <h2>Counting translation states inside intact neurons</h2>
         <div class="prose vision__body">
           <ResearchVision />
         </div>
@@ -211,7 +211,7 @@ const rendered = await Promise.all(
   }
 
   /* Anchor offset for the sticky header. */
-  #vision {
+  #program {
     scroll-margin-top: 4rem;
   }
 </style>
