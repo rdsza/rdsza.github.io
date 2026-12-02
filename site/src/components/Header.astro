@@ -1,0 +1,199 @@
+---
+import { nav, site } from '../data/site';
+import { url, isCurrent } from '../lib/url';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="masthead">
+  <div class="container masthead__inner">
+    <a href={url('/')} class="brand" aria-label={`${site.name} — home`}>
+      <span class="brand__name">{site.name}</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open navigation"
+    >
+      <Icon name="menu" size="1.35rem" />
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul class="nav__list">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .masthead__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.75rem;
+  }
+
+  .brand {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand:hover {
+    color: var(--accent);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav__list a {
+    font-size: var(--step--1);
+    font-weight: 450;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding-block: var(--space-2);
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .nav__list a:hover {
+    color: var(--text);
+  }
+
+  .nav__list a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 550;
+  }
+
+  .nav__list a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+    color: var(--text);
+    cursor: pointer;
+    line-height: 0;
+  }
+
+  @media (max-width: 62rem) {
+    .nav-toggle {
+      display: block;
+    }
+
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-3) var(--gutter) var(--space-5);
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .masthead[data-open='true'] .nav {
+      display: flex;
+    }
+
+    .nav__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .nav__list a {
+      display: block;
+      padding: var(--space-3) 0;
+      font-size: var(--step-0);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav__list a[aria-current='page']::after {
+      display: none;
+    }
+
+    .nav :global(.theme-toggle) {
+      margin-top: var(--space-4);
+      align-self: flex-start;
+    }
+  }
+</style>
+
+<script>
+  const masthead = document.querySelector('.masthead');
+  const toggle = masthead?.querySelector('.nav-toggle');
+
+  toggle?.addEventListener('click', () => {
+    const open = masthead?.getAttribute('data-open') === 'true';
+    masthead?.setAttribute('data-open', String(!open));
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', !open ? 'Close navigation' : 'Open navigation');
+  });
+
+  // Close the mobile menu on Escape, and when a link is followed.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && masthead?.getAttribute('data-open') === 'true') {
+      masthead.setAttribute('data-open', 'false');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

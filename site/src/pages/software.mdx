@@ -1,0 +1,91 @@
+---
+layout: ../layouts/MarkdownPage.astro
+title: Software
+lede: >-
+  Released artifacts are a first-class output of my research. A method that
+  cannot be run by another group is a claim, not a contribution.
+description: >-
+  Open-source software for machine learning and computational analysis of
+  scientific imaging data — cisTEM 2D Template Matching, ManifoldEM Python, and
+  reproducibility infrastructure.
+---
+
+## cisTEM — 2D Template Matching & in-situ particle detection
+
+[Website](https://cistem.org/software) · [Source](https://github.com/timothygrant80/cisTEM)
+
+cisTEM (computational imaging system for transmission electron microscopy) is a
+GPU-accelerated, open-source platform for cryo-EM image processing. As an active
+developer I work on the **2D Template Matching (2DTM)** subsystem — matched-filter
+detection of macromolecular complexes over the joint space of position, orientation
+($SO(3)$) and defocus — focusing on:
+
+- **Sensitivity at low SNR.** Noise-whitening filters, improved background modelling,
+  and statistical calibration of detection peaks.
+- **Search-space reduction.** Rotational quantization schemes that cut compute cost
+  without sacrificing detection power.
+- **Scalability.** GPU kernels (CUDA, cuFFT) and chunked I/O for tomographic and
+  large-micrograph workflows.
+
+My working pattern here is to prototype in Python and contribute the final,
+performance-critical implementation in C++/CUDA.
+
+**Merged contributions include**
+[#577 — particle export](https://github.com/timothygrant80/cisTEM/pull/577), adding a
+particle-export path out of cisTEM (8 files, ~400 lines) so that detections can be handed
+to downstream tools and other packages for comparison.
+
+{/* Add further PRs here as they merge — `gh pr list --repo timothygrant80/cisTEM --author rdsza --state merged` lists them. */}
+
+---
+
+## ManifoldEM Python — manifold learning for conformational dynamics
+
+[Source](https://github.com/GMashayekhi/ManifoldEM_Python) ·
+[Paper (Acta Cryst D, 2025)](/publications/manifoldem-python/)
+
+A modern Python re-implementation of the ManifoldEM algorithm — diffusion-map-based
+recovery of biomolecular free-energy landscapes from cryo-EM single-particle snapshots.
+Co-author on the reference paper and contributor to the codebase.
+
+**Why it matters.** The original implementation was MATLAB-only and effectively
+unreproducible outside the originating lab. The Python version makes the method usable
+by the broader structural-biology and ML-for-science communities, and is the basis for
+ongoing work on metric-homogenization corrections — see the note on
+[metric homogenization for arbitrarily rotated manifolds](/writing/metric-homogenization-diffusion-maps/).
+
+---
+
+## Reproducibility & workflow infrastructure
+
+Patterns and tooling that make ML at cryo-EM scale practical:
+
+- **Snakemake** workflow templates for end-to-end cryo-EM analysis on SLURM clusters —
+  see the [note on workflow management](/writing/snakemake-workflows/).
+- **Docker** containers standardizing cisTEM / RELION / cryoSPARC execution environments.
+- **Zarr / HDF5** chunked-storage layouts for terabyte-scale imaging datasets with
+  parallel I/O.
+- **Interoperability layers** (RELION ↔ cryoSPARC ↔ cisTEM) for benchmarking methods
+  across implementations.
+
+---
+
+## Tools & utilities
+
+Smaller open-source pieces, mostly written because a pipeline needed them:
+
+- [**MrcsMaker**](https://github.com/rdsza/MrcsMaker) — merges particles spread across
+  many MRC stacks into a single `.mrcs`, reindexing the RELION STAR file to match. The
+  unglamorous glue that makes cross-package benchmarking possible.
+- [**MRC_Cropper**](https://github.com/rdsza/MRC_Cropper) — cropping utility for MRC
+  volumes and stacks.
+- [**healpix_cpp**](https://github.com/rdsza/healpix_cpp) — HEALPix equal-area sphere
+  tessellation in C++, the sampling scheme underlying orientation-space search.
+- [**DimReduction**](https://github.com/rdsza/DimReduction) — dimensionality-reduction
+  scripts for high-dimensional experimental datasets.
+- [**RobustEstimators**](https://github.com/rdsza/RobustEstimators) — notebooks on robust
+  statistical estimation.
+- [**CHTC_GROMACS_REPLICAS**](https://github.com/rdsza/CHTC_GROMACS_REPLICAS) — replica
+  molecular-dynamics runs on the UW–Madison high-throughput computing cluster.
+
+Everything else is at [github.com/rdsza](https://github.com/rdsza).

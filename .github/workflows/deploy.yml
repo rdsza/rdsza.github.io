@@ -1,56 +1,61 @@
 # =============================================================================
-# GitHub Actions: Build & Deploy Jekyll site to GitHub Pages
+# GitHub Actions: Build & Deploy the Astro site to GitHub Pages
 # =============================================================================
-# This workflow builds your site with Jekyll and deploys it to GitHub Pages.
-# It replaces the legacy GitHub Pages build process, giving you more control
-# over Ruby/Jekyll versions and build steps.
+# Prerequisites (one-time):
+#   Repo Settings → Pages → Source → "GitHub Actions"
 #
-# Prerequisites:
-#   1. In your repo: Settings → Pages → Source → set to "GitHub Actions"
+# The site lives in ./site. To move it to the repository root, change
+# `working-directory` and `path` below.
 # =============================================================================
 
-name: Deploy Jekyll site to Pages
+name: Deploy site to Pages
 
 on:
   push:
-    branches: ["master"]
-  workflow_dispatch:  # Allow manual triggering from the Actions tab
+    branches: ['main']
+  workflow_dispatch: # allow manual runs from the Actions tab
 
-# Sets permissions of the GITHUB_TOKEN
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Only allow one deployment at a time
+# Never run two deployments at once; don't cancel one already in flight.
 concurrency:
-  group: "pages"
+  group: 'pages'
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./site
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup Node
+        uses: actions/setup-node@v5
         with:
-          ruby-version: '3.3'
-          bundler-cache: true  # runs 'bundle install' and caches gems
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
 
-      - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
+      - name: Build
+        run: npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./site/dist
 
   deploy:
     environment:

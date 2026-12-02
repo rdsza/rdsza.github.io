@@ -1,0 +1,171 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import AuthorList from './AuthorList.astro';
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+  /** Compact form for the homepage and CV: no contribution paragraph. */
+  compact?: boolean;
+}
+
+const { entry, compact = false } = Astro.props;
+const d = entry.data;
+const year = d.date.getFullYear();
+
+const roleLabel: Record<typeof d.role, string | null> = {
+  first: 'First author',
+  'co-first': 'Co-first author',
+  corresponding: 'Corresponding author',
+  contributing: null,
+};
+const badge = roleLabel[d.role];
+---
+
+<article class:list={['pub', { 'pub--compact': compact }]}>
+  <div class="pub__year">{year}</div>
+
+  <div class="pub__body">
+    <h3 class="pub__title">
+      <a href={url(`/publications/${entry.id}/`)}>{d.title}</a>
+    </h3>
+
+    <AuthorList authors={d.authors} />
+
+    <p class="pub__meta">
+      <em>{compact ? (d.venueShort ?? d.venue) : d.venue}</em>
+      {badge && <span class="pub__badge">{badge}</span>}
+    </p>
+
+    {!compact && d.contribution && <p class="pub__contribution">{d.contribution}</p>}
+
+    <p class="pub__links">
+      {
+        d.paperUrl && (
+          <a href={d.paperUrl}>
+            <Icon name="external" size="0.85em" /> Paper
+          </a>
+        )
+      }
+      {
+        d.doi && (
+          <a href={`https://doi.org/${d.doi}`}>
+            <Icon name="doc" size="0.85em" /> doi:{d.doi}
+          </a>
+        )
+      }
+      {
+        d.codeUrl && (
+          <a href={d.codeUrl}>
+            <Icon name="code" size="0.85em" /> Code
+          </a>
+        )
+      }
+    </p>
+  </div>
+</article>
+
+<style>
+  .pub {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pub__year {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+    padding-top: 0.25em;
+  }
+
+  .pub__title {
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-2);
+  }
+
+  .pub__title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .pub__title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .pub__meta {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pub__badge {
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-radius: 3px;
+    padding: 0.15em 0.5em;
+  }
+
+  .pub__contribution {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    color: var(--text);
+    margin-top: var(--space-3);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--accent);
+    max-width: 62ch;
+  }
+
+  .pub__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+  }
+
+  .pub__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .pub__links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .pub--compact {
+    padding-block: var(--space-4);
+  }
+
+  .pub--compact .pub__title {
+    font-size: var(--step-0);
+  }
+
+  @media (max-width: 34rem) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

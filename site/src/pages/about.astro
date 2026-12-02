@@ -1,0 +1,132 @@
+---
+import Page from '../layouts/Page.astro';
+import Figure from '../components/Figure.astro';
+import Icon from '../components/Icon.astro';
+import { site, socialLinks } from '../data/site';
+import { url } from '../lib/url';
+import talkPhoto from '../assets/talk-2026.jpg';
+---
+
+<Page
+  title="About"
+  lede="How I got from ultrafast photochemistry to machine learning for cellular imaging, and what carried across."
+>
+  <div class="prose">
+    <p>
+      I am an <a href={site.profileUrl}>Assistant Scientist</a> at the{' '}
+      <a href={site.affiliationUrl}>Morgridge Institute for Research</a> in Madison,
+      Wisconsin, working with <a href="https://morgridge.org/profile/tim-grant/">Tim Grant</a>{' '}
+      on 2D Template Matching in <a href="https://cistem.org/software">cisTEM</a>.
+    </p>
+
+    <p>
+      Before that I was a <a href="https://www.bioxfel.org/">BioXFEL</a> Postdoctoral
+      Fellow at the University of Wisconsin–Milwaukee with{' '}
+      <a href="https://uwm.edu/physics/people/ourmazd-abbas/">Abbas Ourmazd</a> and{' '}
+      <a href="https://uwm.edu/physics/people/schwander-peter/">Peter Schwander</a>, where I
+      developed machine learning algorithms for mapping conformational heterogeneity from
+      cryo-EM data. My Ph.D. in Computational Physics (<em>magna cum laude</em>) is from the{' '}
+      <a href="https://www.uni-hamburg.de/en.html">University of Hamburg</a>, carried out at
+      the <a href="https://www.mpsd.mpg.de/en">Max Planck Institute for the Structure and
+      Dynamics of Matter</a> with <a href="https://lphys.chem.utoronto.ca/">Dwayne Miller</a>.
+    </p>
+
+    <h2>The through-line</h2>
+
+    <p>
+      My training was in ultrafast science: femtosecond photochemistry, nuclear wavepackets,
+      ab initio simulation of molecules caught mid-reaction. On paper that is a long way from
+      machine learning for cellular imaging. In practice the two share a structure. Both are
+      inverse problems where the measurement is indirect and noisy, the thing you want is
+      low-dimensional, and the physics of how the data were produced is the most valuable
+      prior you have.
+    </p>
+
+    <p>
+      What changed was the domain, not the question. In Hamburg the unknown was a reaction
+      coordinate; now it is a conformational landscape or the position of a single protein
+      inside a cell. The instinct to build the forward model before trusting the inversion
+      came from the first and carries the second.
+    </p>
+
+    <h2>Beyond the research</h2>
+
+    <p>
+      I spend a lot of effort on <a href={url('/visuals/')}>scientific visualization</a>,
+      particularly in virtual reality. It started as a way to understand my own simulation
+      output and turned into the outreach I enjoy most — structural biology is genuinely
+      three-dimensional and genuinely invisible, which makes it either the hardest thing to
+      explain or the most rewarding, depending on the tools you bring.
+    </p>
+
+    <p>
+      I also write things down. The <a href={url('/writing/')}>notes section</a> is mostly
+      methods I wanted to understand properly, at the level of detail I wish I had found the
+      first time.
+    </p>
+  </div>
+
+  <Figure
+    src={talkPhoto}
+    alt="Raison Dsouza presenting research on 2D Template Matching in crowded cellular environments."
+    caption="Talking about the hard part: identifying proteins inside crowded cells."
+    width={1000}
+    class="photo"
+  />
+
+  <section class="contact">
+    <p class="eyebrow">Elsewhere</p>
+    <ul>
+      {
+        socialLinks.map((l) => (
+          <li>
+            <a href={l.href} rel="me noopener">
+              <Icon name={l.icon} size="1.1rem" />
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="contact__note">
+      {/* TODO: add an email address to src/data/site.ts if you want one listed here. */}
+      For anything else, I am reachable through my{' '}
+      <a href={site.profileUrl}>institutional profile</a>.
+    </p>
+  </section>
+</Page>
+
+<style>
+  :global(.photo) {
+    margin-block: var(--space-8);
+  }
+
+  .contact {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+  }
+
+  .contact__note {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-5);
+  }
+</style>

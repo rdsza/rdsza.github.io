@@ -1,0 +1,213 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import Page from '../layouts/Page.astro';
+
+const all = await getCollection('teaching');
+
+const sections = [
+  {
+    kind: 'course' as const,
+    title: 'Teaching',
+    blurb: 'Courses and short courses designed and delivered.',
+  },
+  {
+    kind: 'mentoring' as const,
+    title: 'Mentoring',
+    blurb:
+      'Undergraduate and summer researchers I have supervised directly, on projects drawn from my own research programme.',
+  },
+  {
+    kind: 'outreach' as const,
+    title: 'Outreach',
+    blurb: 'Public engagement and work with school students.',
+  },
+  {
+    kind: 'workshop' as const,
+    title: 'Workshops',
+    blurb: '',
+  },
+];
+
+const rendered = await Promise.all(
+  all.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
+);
+
+const mentees = all.filter((e) => e.data.kind === 'mentoring').length;
+---
+
+<Page
+  title="Teaching & mentoring"
+  lede={`I have supervised ${mentees} undergraduate and summer researchers, organized a graduate course programme, taught a short course to practising microscopists, and run structural-biology outreach for high-school students.`}
+  width="wide"
+>
+  <section class="philosophy">
+    <p class="eyebrow">Approach</p>
+    <p>
+      Two things shape how I teach computational method development. The first is that
+      students learn a method properly only once they have watched it fail — so projects
+      I set start from a benchmark with known ground truth, where a wrong answer is
+      visibly wrong. The second is that scientific software is a teaching artifact in its
+      own right: a student who leaves with a reproducible pipeline and a habit of writing
+      tests has learned something more durable than any particular algorithm.
+    </p>
+  </section>
+
+  {
+    sections.map((section) => {
+      const items = rendered
+        .filter(({ entry }) => entry.data.kind === section.kind)
+        .sort((a, b) => b.entry.data.order - a.entry.data.order);
+      if (items.length === 0) return null;
+
+      return (
+        <section class="group">
+          <h2>{section.title}</h2>
+          {section.blurb && <p class="group__blurb">{section.blurb}</p>}
+
+          <ul class="entries">
+            {items.map(({ entry, Content }) => (
+              <li class="entry">
+                <div class="entry__main">
+                  <h3>
+                    {entry.data.title}
+                    {entry.data.current && <span class="entry__now">current</span>}
+                  </h3>
+                  <p class="entry__role">
+                    {entry.data.role}
+                    {entry.data.institution && <span> · {entry.data.institution}</span>}
+                  </p>
+                  {entry.data.summary && <p class="entry__summary">{entry.data.summary}</p>}
+                  {entry.data.project && (
+                    <p class="entry__detail">
+                      <strong>Project:</strong> {entry.data.project}
+                    </p>
+                  )}
+                  {entry.data.outcome && (
+                    <p class="entry__detail">
+                      <strong>Outcome:</strong> {entry.data.outcome}
+                    </p>
+                  )}
+                  <div class="prose entry__body">
+                    <Content />
+                  </div>
+                </div>
+                <p class="entry__dates">{entry.data.dates}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })
+  }
+</Page>
+
+<style>
+  .philosophy {
+    max-width: var(--measure);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .philosophy p:last-child {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: var(--leading-normal);
+    text-wrap: pretty;
+  }
+
+  .group {
+    margin-bottom: var(--space-8);
+  }
+
+  .group h2 {
+    font-size: var(--step-2);
+  }
+
+  .group__blurb {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+    margin-top: var(--space-3);
+  }
+
+  .entries {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-5) 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr 11rem;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .entry h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .entry__now {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-radius: 3px;
+    padding: 0.2em 0.55em;
+  }
+
+  .entry__role {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+  }
+
+  .entry__summary {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    color: var(--text);
+    margin-top: var(--space-3);
+    max-width: var(--measure);
+  }
+
+  .entry__detail {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+  }
+
+  .entry__dates {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-faint);
+    text-align: right;
+  }
+
+  @media (max-width: 44rem) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .entry__dates {
+      text-align: left;
+    }
+  }
+</style>

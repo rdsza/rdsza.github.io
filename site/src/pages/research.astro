@@ -1,0 +1,217 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+import { publicFileExists } from '../lib/publicFile';
+import { Content as ResearchVision } from '../copy/research-vision.md';
+
+const hasStatement = publicFileExists(site.researchStatementPdf);
+
+const themes = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+// Render each theme's MDX body up front so the template stays declarative.
+const rendered = await Promise.all(
+  themes.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
+);
+---
+
+<Base
+  title="Research"
+  description="Machine learning and signal processing methods for inverse problems in scientific imaging: manifold learning for conformational dynamics, detection at low signal-to-noise, and scalable systems for terabyte-scale data."
+>
+  <div class="container">
+    <header class="head">
+      <h1>Research</h1>
+      <p class="head__lede">
+        My research develops <strong>machine learning and signal processing methods for
+        inverse problems in scientific imaging</strong>. The work spans three interlocking
+        threads: learning low-dimensional structure from high-dimensional noisy data,
+        detecting rare signals in cluttered backgrounds, and building the computational
+        infrastructure that makes such methods practical at scale.
+      </p>
+      <p class="head__lede">
+        Cryo-electron microscopy provides the driving application. Its combination of
+        extreme noise, geometric structure — the rotation group acting on every
+        observation — and biological importance makes it an unusually rich testbed for
+        general methods.
+      </p>
+
+      <nav class="toc" aria-label="On this page">
+        <a href="#vision">Research vision</a>
+        {
+          themes.map((t) => (
+            <a href={`#${t.id}`}>{t.data.shortTitle ?? t.data.title}</a>
+          ))
+        }
+      </nav>
+    </header>
+
+    <!-- ============== RESEARCH VISION ============== -->
+    <section class="vision" id="vision">
+      <div class="vision__inner">
+        <p class="eyebrow">Research vision</p>
+        <h2>Reading the molecular machinery of cells directly from their images</h2>
+        <div class="prose vision__body">
+          <ResearchVision />
+        </div>
+        {
+          hasStatement && (
+            <p class="vision__cta">
+              <a class="btn" href={url(site.researchStatementPdf)}>
+                <Icon name="pdf" size="1em" /> Full research statement (PDF)
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- ============== THEMES ============== -->
+    {
+      rendered.map(({ entry, Content }) => (
+        <section class="theme" id={entry.id}>
+          <div class="theme__head">
+            <p class="eyebrow">
+              {entry.data.card ? `Thread ${entry.data.order}` : 'Background'}
+            </p>
+            <h2>{entry.data.title}</h2>
+          </div>
+
+          {entry.data.figure && (
+            <Figure
+              class="theme__figure"
+              src={entry.data.figure}
+              alt={entry.data.figureAlt ?? ''}
+              credit={entry.data.figureCredit}
+              width={1000}
+            />
+          )}
+
+          <div class="prose theme__body">
+            <Content />
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: var(--space-8) var(--space-6);
+    max-width: 60rem;
+  }
+
+  .head h1 {
+    font-size: var(--step-5);
+    margin-bottom: var(--space-5);
+  }
+
+  .head__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+
+  .head__lede + .head__lede {
+    margin-top: var(--space-4);
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .toc a {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    text-decoration: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.3em 0.9em;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* --- Vision: the anchor statement, visually set apart --- */
+  .vision {
+    margin-block: var(--space-7);
+    padding: var(--space-7) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(to bottom, var(--accent-subtle), transparent 70%);
+  }
+
+  .vision__inner {
+    max-width: 58rem;
+  }
+
+  @media (max-width: 40rem) {
+    .vision {
+      padding: var(--space-6) var(--space-4);
+    }
+  }
+
+  .vision h2 {
+    font-size: var(--step-3);
+    max-width: 40ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .vision__body {
+    font-size: var(--step-0);
+  }
+
+  .vision__cta {
+    margin-top: var(--space-5);
+  }
+
+  /* --- Themes --- */
+  .theme {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 5rem;
+  }
+
+  .theme:last-of-type {
+    border-bottom: 0;
+  }
+
+  .theme__head {
+    max-width: var(--measure);
+  }
+
+  .theme__head h2 {
+    font-size: var(--step-3);
+  }
+
+  .theme :global(.theme__figure) {
+    margin-block: var(--space-6);
+    max-width: 62rem;
+  }
+
+  .theme__body {
+    font-size: var(--step-0);
+  }
+
+  /* Anchor offset for the sticky header. */
+  #vision {
+    scroll-margin-top: 4rem;
+  }
+</style>

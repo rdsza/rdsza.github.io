@@ -1,0 +1,247 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import { url } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const notes = (await getCollection('notes')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+  return notes.map((entry, i) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      newer: notes[i - 1] ?? null,
+      older: notes[i + 1] ?? null,
+    },
+  }));
+};
+
+interface Props {
+  entry: CollectionEntry<'notes'>;
+  newer: CollectionEntry<'notes'> | null;
+  older: CollectionEntry<'notes'> | null;
+}
+
+const { entry, newer, older } = Astro.props as Props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Base title={d.title} description={d.summary} type="article" publishedAt={d.date}>
+  <article class="container note">
+    <p class="note__back"><a href={url('/writing/')}>← All writing</a></p>
+
+    <header class="note__head">
+      <h1>{d.title}</h1>
+      <p class="note__meta">
+        <time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time>
+        {d.updated && <span> · updated {fmt.format(d.updated)}</span>}
+        {
+          d.tags.length > 0 && (
+            <span class="note__tags">
+              {d.tags.map((t: string) => (
+                <span>#{t}</span>
+              ))}
+            </span>
+          )
+        }
+      </p>
+      <p class="note__summary">{d.summary}</p>
+    </header>
+
+    {d.figure && <Figure src={d.figure} alt={d.figureAlt ?? ''} width={1000} eager />}
+
+    <div class="note__layout">
+      {
+        toc.length > 2 && (
+          <nav class="note__toc" aria-label="On this page">
+            <p class="eyebrow">Contents</p>
+            <ul>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      <div class="prose note__body">
+        <Content />
+      </div>
+    </div>
+
+    {
+      (newer || older) && (
+        <nav class="note__nav" aria-label="More writing">
+          {older ? (
+            <a class="note__nav-link" href={url(`/writing/${older.id}/`)}>
+              <span>Older</span>
+              {older.data.title}
+            </a>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <a class="note__nav-link note__nav-link--next" href={url(`/writing/${newer.id}/`)}>
+              <span>Newer</span>
+              {newer.data.title}
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .note {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .note__back {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    margin-bottom: var(--space-5);
+  }
+
+  .note__back a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .note__back a:hover {
+    color: var(--accent);
+  }
+
+  .note__head {
+    max-width: var(--measure);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note__head h1 {
+    font-size: var(--step-4);
+  }
+
+  .note__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-faint);
+    margin-top: var(--space-4);
+  }
+
+  .note__tags {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .note__summary {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    margin-top: var(--space-4);
+    text-wrap: pretty;
+  }
+
+  /* Two columns when there is a table of contents, one when there isn't. */
+  .note__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    margin-top: var(--space-7);
+  }
+
+  .note__layout:has(.note__toc) {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .note__toc {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+    font-family: var(--font-sans);
+  }
+
+  .note__toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    border-left: 1px solid var(--border);
+  }
+
+  .note__toc a {
+    display: block;
+    padding-left: var(--space-3);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: var(--leading-snug);
+  }
+
+  .note__toc a:hover {
+    color: var(--accent);
+  }
+
+  .note__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .note__nav-link {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    text-decoration: none;
+    color: var(--text);
+    max-width: 22rem;
+  }
+
+  .note__nav-link:hover {
+    color: var(--accent);
+  }
+
+  .note__nav-link--next {
+    text-align: right;
+  }
+
+  .note__nav-link span {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: var(--space-1);
+  }
+
+  @media (max-width: 56rem) {
+    .note__layout:has(.note__toc) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .note__toc {
+      position: static;
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>

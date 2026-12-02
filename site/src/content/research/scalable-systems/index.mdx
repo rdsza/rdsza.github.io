@@ -1,0 +1,31 @@
+---
+title: Scalable ML systems for scientific data
+shortTitle: Scalable systems
+order: 3
+summary: >-
+  Methods are only useful if they run. Storage layout, workflow orchestration
+  and GPU kernels are what separate a working benchmark from a working
+  instrument.
+figure: ./figure.svg
+figureAlt: >-
+  Pipeline schematic: a terabyte-scale session is written as a chunked array,
+  dispatched by a workflow scheduler across GPU workers, and reduced to a
+  reproducible result.
+keywords:
+  - Zarr / HDF5
+  - Snakemake on SLURM
+  - CUDA
+  - reproducibility
+---
+
+Modern cryo-EM datasets are terabytes per session; conformational landscapes need millions of particles to resolve; template matching searches the product of pixel positions and $SO(3)$. Making machine learning tractable on this data is its own research problem — one that reaches into storage layout, distributed computing, GPU kernels, and reproducibility.
+
+I build the infrastructure that lets methods scale without breaking: **chunked array storage** (Zarr/HDF5), **workflow orchestration** (Snakemake on SLURM), **containerized environments** (Docker), and **interoperability layers** between RELION, cryoSPARC, and cisTEM. The goal is not research software engineering in the abstract — it is eliminating the cliff between a method that works on a toy benchmark and one that runs on a real experimental dataset.
+
+In practice this means prototyping algorithms in Python, then contributing the final, performance-critical implementations to cisTEM in C++/CUDA.
+
+## Selected outputs
+
+- Technical note: [Data workflow management with Snakemake](/writing/snakemake-workflows/)
+- Interoperability layers across RELION ↔ cryoSPARC ↔ cisTEM for cross-platform benchmarking.
+- See [Software](/software/) for released artifacts.

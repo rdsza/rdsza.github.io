@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+
+import Page from '../../layouts/Page.astro';
+import { url } from '../../lib/url';
+
+const notes = (await getCollection('notes'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Group by year for a scannable archive.
+const byYear = notes.reduce<Map<number, typeof notes>>((acc, n) => {
+  const y = n.data.date.getFullYear();
+  if (!acc.has(y)) acc.set(y, []);
+  acc.get(y)!.push(n);
+  return acc;
+}, new Map());
+
+const years = [...byYear.keys()].sort((a, b) => b - a);
+
+const allTags = [...new Set(notes.flatMap((n) => n.data.tags))].sort();
+---
+
+<Page
+  title="Writing"
+  lede="Technical notes — mostly methods I wanted to understand properly, written down at the level of detail I wish I had found when I was learning them."
+  width="wide"
+>
+  <p class="tags">
+    {allTags.map((t) => <span class="tag">{t}</span>)}
+  </p>
+
+  {
+    years.map((year) => (
+      <section class="year">
+        <h2 class="year__label">{year}</h2>
+        <ul class="notes">
+          {byYear.get(year)!.map((n) => (
+            <li class="note">
+              <a class="note__link" href={url(`/writing/${n.id}/`)}>
+                <h3 class="note__title">{n.data.title}</h3>
+                <p class="note__summary">{n.data.summary}</p>
+              </a>
+              <div class="note__meta">
+                <time datetime={n.data.date.toISOString()}>{fmt.format(n.data.date)}</time>
+                {n.data.tags.length > 0 && (
+                  <ul class="note__tags">
+                    {n.data.tags.map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <p class="feed">
+    <a href={url('/rss.xml')}>Subscribe by RSS</a>
+  </p>
+</Page>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.2em 0.7em;
+  }
+
+  .year {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-7);
+  }
+
+  .year__label {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    padding-top: var(--space-5);
+  }
+
+  .notes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .note {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .note__title {
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .note__link:hover .note__title {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .note__summary {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+
+  .note__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+
+  .note__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .note__tags li::before {
+    content: '#';
+    opacity: 0.5;
+  }
+
+  .feed {
+    margin-top: var(--space-6);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 44rem) {
+    .year {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .year__label {
+      padding-top: 0;
+    }
+  }
+</style>

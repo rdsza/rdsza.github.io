@@ -1,0 +1,203 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import AuthorList from '../../components/AuthorList.astro';
+import Figure from '../../components/Figure.astro';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const pubs = await getCollection('publications');
+  return pubs.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+};
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+}
+
+const { entry } = Astro.props as Props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const fmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+
+const roleLabel: Record<typeof d.role, string | null> = {
+  first: 'First author',
+  'co-first': 'Co-first author',
+  corresponding: 'Corresponding author',
+  contributing: null,
+};
+
+// Structured data so search engines connect the paper to the author.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: d.title,
+  author: d.authors.map((name: string) => ({ '@type': 'Person', name })),
+  datePublished: d.date.toISOString().slice(0, 10),
+  isPartOf: { '@type': 'Periodical', name: d.venue },
+  ...(d.doi ? { sameAs: `https://doi.org/${d.doi}` } : {}),
+};
+---
+
+<Base title={d.title} description={d.contribution ?? d.venue} type="article" publishedAt={d.date}>
+  <article class="container container--mid pub">
+    <p class="pub__back">
+      <a href={url('/publications/')}>← All publications</a>
+    </p>
+
+    <header class="pub__head">
+      <h1>{d.title}</h1>
+      <AuthorList authors={d.authors} />
+      <p class="pub__venue">
+        <em>{d.venue}</em> · {fmt.format(d.date)}
+        {roleLabel[d.role] && <span class="pub__badge">{roleLabel[d.role]}</span>}
+      </p>
+
+      <div class="pub__actions">
+        {
+          d.paperUrl && (
+            <a class="btn btn--primary" href={d.paperUrl}>
+              <Icon name="external" size="1em" /> Read the paper
+            </a>
+          )
+        }
+        {
+          d.doi && (
+            <a class="btn" href={`https://doi.org/${d.doi}`}>
+              <Icon name="doc" size="1em" /> doi:{d.doi}
+            </a>
+          )
+        }
+        {
+          d.codeUrl && (
+            <a class="btn" href={d.codeUrl}>
+              <Icon name="code" size="1em" /> Code
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      d.contribution && (
+        <aside class="contribution">
+          <p class="eyebrow">My contribution</p>
+          <p>{d.contribution}</p>
+        </aside>
+      )
+    }
+
+    {
+      d.figure && (
+        <Figure src={d.figure} alt={d.figureAlt ?? ''} width={900} class="pub__figure" />
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="cite">
+      <p class="eyebrow">Cite as</p>
+      <p class="cite__text">
+        {d.authors.join(', ')} ({d.date.getFullYear()}). {d.title}. <em>{d.venue}</em>.
+        {d.doi && ` https://doi.org/${d.doi}`}
+      </p>
+    </footer>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} is:inline />
+</Base>
+
+<style>
+  .pub {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .pub__back {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    margin-bottom: var(--space-5);
+  }
+
+  .pub__back a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .pub__back a:hover {
+    color: var(--accent);
+  }
+
+  .pub__head h1 {
+    font-size: var(--step-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .pub__venue {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pub__badge {
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-radius: 3px;
+    padding: 0.15em 0.5em;
+  }
+
+  .pub__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .contribution {
+    margin-block: var(--space-7);
+    padding: var(--space-5);
+    background: var(--accent-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .contribution p:last-child {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+  }
+
+  .pub :global(.pub__figure) {
+    margin-block: var(--space-7);
+  }
+
+  .prose {
+    margin-top: var(--space-6);
+  }
+
+  .cite {
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .cite__text {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    line-height: var(--leading-normal);
+    overflow-wrap: break-word;
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+
+import Page from '../../layouts/Page.astro';
+import PublicationEntry from '../../components/PublicationEntry.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const all = (await getCollection('publications')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const groups = [
+  {
+    id: 'methods',
+    title: 'Methods — machine learning & computation',
+    blurb:
+      'Method-development papers in manifold learning, spectral methods, and matched-filter detection for cryo-EM and related scientific imaging.',
+  },
+  {
+    id: 'applications',
+    title: 'Applications',
+    blurb:
+      'Collaborative work where computational and modelling contributions enabled domain-science results.',
+  },
+  {
+    id: 'earlier',
+    title: 'Earlier work — ultrafast dynamics & photochemistry',
+    blurb: 'Ph.D.-era publications on ab initio quantum chemistry and ultrafast molecular dynamics.',
+  },
+] as const;
+
+const firstAuthor = all.filter((p) => p.data.role === 'first' || p.data.role === 'co-first').length;
+---
+
+<Page
+  title="Publications"
+  lede={`${all.length} peer-reviewed publications, ${firstAuthor} as first author. My name is bolded in each author list, and where a paper was a large collaboration I note what I contributed.`}
+  width="wide"
+>
+  <p class="scholar">
+    <a class="btn" href={site.links.scholar}>
+      <Icon name="scholar" size="1em" /> Google Scholar
+    </a>
+    <a class="btn" href={site.links.orcid}>
+      <Icon name="orcid" size="1em" /> ORCID
+    </a>
+  </p>
+
+  {
+    groups.map((group) => {
+      const items = all.filter((p) => p.data.category === group.id);
+      if (items.length === 0) return null;
+      return (
+        <section class="group" id={group.id}>
+          <h2>{group.title}</h2>
+          <p class="group__blurb">{group.blurb}</p>
+          <div class="group__list">
+            {items.map((p) => (
+              <PublicationEntry entry={p} />
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
+</Page>
+
+<style>
+  .scholar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .group {
+    margin-bottom: var(--space-8);
+    scroll-margin-top: 5rem;
+  }
+
+  .group h2 {
+    font-size: var(--step-2);
+  }
+
+  .group__blurb {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+    margin-top: var(--space-3);
+  }
+
+  .group__list {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+</style>

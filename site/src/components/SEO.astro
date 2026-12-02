@@ -1,0 +1,85 @@
+---
+import { site } from '../data/site';
+import { absoluteUrl, url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Set on article-ish pages so OG type and JSON-LD change accordingly. */
+  type?: 'website' | 'article';
+  publishedAt?: Date;
+  /** Absolute or base-relative path to a social share image. */
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  type = 'website',
+  publishedAt,
+  image = '/og-default.png',
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://rdsza.github.io').href;
+const ogImage = image.startsWith('http') ? image : absoluteUrl(image, Astro.site);
+
+// JSON-LD: a Person node on every page makes a name search resolve to this
+// site rather than to a third-party profile page.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: absoluteUrl('/', Astro.site),
+  image: ogImage,
+  description: site.description,
+  affiliation: {
+    '@type': 'Organization',
+    name: site.affiliation,
+    url: site.affiliationUrl,
+  },
+  knowsAbout: [
+    'Machine learning',
+    'Manifold learning',
+    'Cryo-electron microscopy',
+    'Inverse problems',
+    'Signal processing',
+    'Computational imaging',
+  ],
+  sameAs: [
+    site.links.scholar,
+    site.links.github,
+    site.links.orcid,
+    site.links.researchgate,
+  ].filter(Boolean),
+};
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title ?? site.name} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:site_name" content={site.name} />
+{
+  publishedAt && (
+    <meta property="article:published_time" content={publishedAt.toISOString()} />
+  )
+}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title ?? site.name} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="alternate" type="application/rss+xml" title={`${site.name} — Writing`} href={url('/rss.xml')} />
+
+<script type="application/ld+json" set:html={JSON.stringify(personLd)} is:inline />

@@ -1,0 +1,170 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import Page from '../layouts/Page.astro';
+import Figure from '../components/Figure.astro';
+import Icon from '../components/Icon.astro';
+
+const items = (await getCollection('visuals')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const rendered = await Promise.all(
+  items.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
+);
+
+const fmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+---
+
+<Page
+  title="Visuals"
+  lede="Scientific visualization, virtual reality and animation work. Some of this is outreach, some is figure-making for papers, and some began as a way to understand my own data."
+  width="wide"
+>
+  <p class="intro">
+    Immersive visualization has been a thread through my work since 2017, when a poster on
+    multi-projected environments for scientific data won Best Poster at the MPSD symposium
+    <em>In Celebration of the Electron</em>. It has since become the outreach tool I reach
+    for most often — it survives contact with a room of teenagers, which is a demanding
+    test of any explanation.
+  </p>
+
+  <div class="gallery">
+    {
+      rendered.map(({ entry, Content }, i) => (
+        <article class="item" id={entry.id}>
+          <Figure
+            src={entry.data.image}
+            alt={entry.data.imageAlt}
+            width={900}
+            eager={i === 0}
+          />
+
+          <div class="item__body">
+            <h2>{entry.data.title}</h2>
+            <p class="item__meta">
+              {entry.data.context && <span>{entry.data.context} · </span>}
+              <time datetime={entry.data.date.toISOString()}>{fmt.format(entry.data.date)}</time>
+            </p>
+            <p class="item__summary">{entry.data.summary}</p>
+
+            <div class="prose item__prose">
+              <Content />
+            </div>
+
+            {entry.data.tools.length > 0 && (
+              <ul class="item__tools">
+                {entry.data.tools.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            )}
+
+            {entry.data.link && (
+              <p class="item__link">
+                <a href={entry.data.link}>
+                  <Icon name="external" size="0.9em" /> More
+                </a>
+              </p>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Page>
+
+<style>
+  .intro {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+    margin-bottom: var(--space-8);
+    text-wrap: pretty;
+  }
+
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+    scroll-margin-top: 5rem;
+  }
+
+  /* Alternate the image side so the page has rhythm. */
+  .item:nth-child(even) > :global(figure) {
+    order: 2;
+  }
+
+  .item__body h2 {
+    font-size: var(--step-2);
+  }
+
+  .item__meta {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-faint);
+    margin-top: var(--space-2);
+  }
+
+  .item__summary {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    margin-top: var(--space-4);
+    text-wrap: pretty;
+  }
+
+  .item__prose {
+    margin-top: var(--space-4);
+    font-size: var(--step-0);
+  }
+
+  .item__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+  }
+
+  .item__tools li {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.2em 0.7em;
+  }
+
+  .item__link {
+    margin-top: var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+  }
+
+  .item__link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  @media (max-width: 52rem) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .item:nth-child(even) > :global(figure) {
+      order: 0;
+    }
+  }
+</style>

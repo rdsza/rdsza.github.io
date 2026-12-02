@@ -1,0 +1,190 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Figure from '../components/Figure.astro';
+import talkPhoto from '../assets/talk-2026.jpg';
+
+const talks = (await getCollection('talks'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const rendered = await Promise.all(
+  talks.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
+);
+
+const fmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+
+const counts = talks.reduce<Record<string, number>>((acc, t) => {
+  acc[t.data.type] = (acc[t.data.type] ?? 0) + 1;
+  return acc;
+}, {});
+---
+
+<Page
+  title="Talks & presentations"
+  lede="Conference talks, invited seminars, posters and short courses. Ordered most recent first."
+  width="wide"
+>
+  <Figure
+    src={talkPhoto}
+    alt="Raison Dsouza presenting a talk titled “Challenges in identifying proteins using 2D Template Matching in crowded cellular environments”."
+    caption="Presenting work on 2D Template Matching in crowded cellular environments."
+    width={1200}
+    eager
+    class="hero-photo"
+  />
+
+  <ul class="tally">
+    {
+      Object.entries(counts).map(([type, n]) => (
+        <li>
+          <span class="tally__n">{n}</span> {type}
+          {n > 1 ? 's' : ''}
+        </li>
+      ))
+    }
+  </ul>
+
+  <ol class="talks">
+    {
+      rendered.map(({ entry, Content }) => (
+        <li class="talk" id={entry.id}>
+          <div class="talk__date">
+            <span class="talk__type">{entry.data.type}</span>
+            <time datetime={entry.data.date.toISOString()}>{fmt.format(entry.data.date)}</time>
+          </div>
+
+          <div class="talk__body">
+            <h2>{entry.data.title}</h2>
+            <p class="talk__event">
+              {entry.data.eventUrl ? (
+                <a href={entry.data.eventUrl}>{entry.data.event}</a>
+              ) : (
+                entry.data.event
+              )}
+              <span class="talk__location">{entry.data.location}</span>
+            </p>
+
+            <div class="prose talk__abstract">
+              <Content />
+            </div>
+
+            {entry.data.slidesUrl && (
+              <p class="talk__slides">
+                <a class="btn" href={entry.data.slidesUrl}>
+                  <Icon name="pdf" size="1em" /> Slides
+                </a>
+              </p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Page>
+
+<style>
+  .talks :global(.hero-photo),
+  :global(.hero-photo) {
+    margin-bottom: var(--space-7);
+  }
+
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0 0 var(--space-6);
+    margin: 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .tally__n {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    color: var(--text);
+    margin-right: 0.15em;
+  }
+
+  .talks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .talk {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 5rem;
+  }
+
+  .talk__date {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-faint);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .talk__type {
+    align-self: start;
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-radius: 3px;
+    padding: 0.2em 0.6em;
+  }
+
+  .talk__body h2 {
+    font-size: var(--step-1);
+    font-weight: 500;
+  }
+
+  .talk__event {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+  }
+
+  .talk__location {
+    display: block;
+    color: var(--text-faint);
+    font-size: var(--step--2);
+    margin-top: 0.2em;
+  }
+
+  .talk__abstract {
+    margin-top: var(--space-3);
+    font-size: var(--step-0);
+  }
+
+  .talk__slides {
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 44rem) {
+    .talk {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .talk__date {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-3);
+    }
+  }
+</style>

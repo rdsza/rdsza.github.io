@@ -1,0 +1,45 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  /** Standfirst paragraph under the page title. */
+  lede?: string;
+  description?: string;
+  /** 'mid' for text-heavy pages, 'wide' for grids and galleries. */
+  width?: 'mid' | 'wide';
+}
+
+const { title, lede, description, width = 'mid' } = Astro.props;
+---
+
+<Base title={title} description={description ?? lede}>
+  <div class={`container ${width === 'mid' ? 'container--mid' : ''}`}>
+    <header class="page-head">
+      <h1>{title}</h1>
+      {lede && <p class="page-head__lede">{lede}</p>}
+    </header>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: var(--space-8) var(--space-6);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-7);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-5);
+  }
+
+  .page-head__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+    text-wrap: pretty;
+  }
+</style>

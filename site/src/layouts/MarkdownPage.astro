@@ -1,0 +1,33 @@
+---
+import Page from './Page.astro';
+
+/**
+ * Layout for narrative .mdx pages (Software, About).
+ *
+ * Astro passes an .mdx page's frontmatter as a single `frontmatter` prop rather
+ * than spreading it, so this adapter unwraps it and hands it to Page.astro.
+ * Authoring a new prose page is therefore just: create the .mdx, set
+ * `layout: ../layouts/MarkdownPage.astro`, write.
+ */
+interface Props {
+  frontmatter: {
+    title: string;
+    lede?: string;
+    description?: string;
+    width?: 'mid' | 'wide';
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Page
+  title={frontmatter.title}
+  lede={frontmatter.lede}
+  description={frontmatter.description}
+  width={frontmatter.width ?? 'mid'}
+>
+  <div class="prose">
+    <slot />
+  </div>
+</Page>

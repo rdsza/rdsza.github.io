@@ -1,0 +1,139 @@
+/* =============================================================================
+   Design tokens
+   -----------------------------------------------------------------------------
+   The full light palette is defined on bare :root. The dark blocks redefine
+   ONLY colour tokens, twice: once under prefers-color-scheme (guarded so an
+   explicit light choice still wins) and once under [data-theme="dark"] (so the
+   toggle wins in both directions). Never give a colour its only definition
+   inside a media query.
+   ========================================================================== */
+
+:root {
+  /* --- Typography ------------------------------------------------------- */
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, monospace;
+
+  /* Fluid 1.25 scale. min at 375px, max at 1280px. */
+  --step--2: clamp(0.69rem, 0.68rem + 0.06vw, 0.73rem);
+  --step--1: clamp(0.83rem, 0.81rem + 0.11vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.14rem + 0.29vw, 1.41rem);
+  --step-2: clamp(1.44rem, 1.34rem + 0.45vw, 1.76rem);
+  --step-3: clamp(1.73rem, 1.57rem + 0.68vw, 2.2rem);
+  --step-4: clamp(2.07rem, 1.84rem + 1vw, 2.75rem);
+  --step-5: clamp(2.49rem, 2.15rem + 1.44vw, 3.43rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.65;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+
+  /* --- Spacing (8px base) ---------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* --- Layout ----------------------------------------------------------- */
+  --measure: 68ch;          /* comfortable reading width  */
+  --width-wide: 76rem;      /* outer container            */
+  --width-mid: 54rem;       /* single-column pages        */
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --radius: 6px;
+  --radius-lg: 12px;
+
+  /* --- Colour: light (default) ------------------------------------------ */
+  --bg: #fbfaf7;
+  --bg-subtle: #f4f2ed;
+  --surface: #ffffff;
+  --surface-hover: #f7f6f2;
+  --text: #15171b;
+  --text-muted: #5a606c;
+  --text-faint: #868c98;
+  --border: #e3e1da;
+  --border-strong: #cdcac1;
+
+  --accent: #0f6268;
+  --accent-hover: #0b4a4f;
+  --accent-subtle: #e4f0f0;
+  --accent-contrast: #ffffff;
+
+  --warm: #a8501d;
+  --warm-subtle: #f8ece4;
+
+  --shadow-sm: 0 1px 2px rgb(20 22 26 / 0.05), 0 1px 3px rgb(20 22 26 / 0.04);
+  --shadow-md: 0 2px 4px rgb(20 22 26 / 0.05), 0 8px 20px rgb(20 22 26 / 0.07);
+
+  --selection-bg: #cfe6e6;
+  --selection-text: #0b3134;
+
+  color-scheme: light;
+}
+
+/* --- Colour: dark via system preference (explicit light still wins) ----- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1013;
+    --bg-subtle: #14171c;
+    --surface: #171a20;
+    --surface-hover: #1e222a;
+    --text: #e9e7e1;
+    --text-muted: #9ba2ae;
+    --text-faint: #6f7783;
+    --border: #272c35;
+    --border-strong: #3a414d;
+
+    --accent: #5cc4ca;
+    --accent-hover: #83d6da;
+    --accent-subtle: #14282b;
+    --accent-contrast: #08171a;
+
+    --warm: #e08a52;
+    --warm-subtle: #2a1d15;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.2);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+
+    --selection-bg: #1d4a4e;
+    --selection-text: #e9f5f5;
+
+    color-scheme: dark;
+  }
+}
+
+/* --- Colour: dark via explicit toggle ---------------------------------- */
+:root[data-theme='dark'] {
+  --bg: #0e1013;
+  --bg-subtle: #14171c;
+  --surface: #171a20;
+  --surface-hover: #1e222a;
+  --text: #e9e7e1;
+  --text-muted: #9ba2ae;
+  --text-faint: #6f7783;
+  --border: #272c35;
+  --border-strong: #3a414d;
+
+  --accent: #5cc4ca;
+  --accent-hover: #83d6da;
+  --accent-subtle: #14282b;
+  --accent-contrast: #08171a;
+
+  --warm: #e08a52;
+  --warm-subtle: #2a1d15;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+
+  --selection-bg: #1d4a4e;
+  --selection-text: #e9f5f5;
+
+  color-scheme: dark;
+}

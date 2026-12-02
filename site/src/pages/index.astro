@@ -1,0 +1,363 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+import Base from '../layouts/Base.astro';
+import ThemeCard from '../components/ThemeCard.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import Icon from '../components/Icon.astro';
+import { site, socialLinks } from '../data/site';
+import { url } from '../lib/url';
+import { publicFileExists } from '../lib/publicFile';
+import portrait from '../assets/portrait.jpg';
+
+const hasCv = publicFileExists(site.cvPdf);
+
+const themes = (await getCollection('research'))
+  .filter((e) => e.data.card)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const selected = (await getCollection('publications'))
+  .filter((e) => e.data.selected)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const talks = (await getCollection('talks'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const notes = (await getCollection('notes'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// A small mixed "recent activity" feed — three most recent things of any kind.
+type Recent = { kind: string; title: string; href: string; date: Date; meta: string };
+const recent: Recent[] = [
+  ...talks.slice(0, 3).map((t) => ({
+    kind: t.data.type,
+    title: t.data.title,
+    href: url(`/talks/#${t.id}`),
+    date: t.data.date,
+    meta: t.data.event,
+  })),
+  ...notes.slice(0, 3).map((n) => ({
+    kind: 'Note',
+    title: n.data.title,
+    href: url(`/writing/${n.id}/`),
+    date: n.data.date,
+    meta: n.data.tags.slice(0, 2).join(' · '),
+  })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 4);
+
+const fmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
+---
+
+<Base>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__portrait">
+        <Image
+          src={portrait}
+          alt={`${site.name}, ${site.jobTitle} at the ${site.affiliation}`}
+          width={320}
+          densities={[1, 2]}
+          loading="eager"
+        />
+      </div>
+
+      <div class="hero__text">
+        <h1>{site.name}</h1>
+        <p class="hero__tagline">
+          I develop machine learning methods for <strong>inverse problems in scientific
+          imaging</strong> — recovering structure, dynamics and rare events from
+          high-dimensional, low-signal-to-noise data.
+        </p>
+        <p class="hero__affil">
+          {site.jobTitle} ·{' '}
+          <a href={site.profileUrl}>{site.affiliation}</a> · {site.location}
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={url('/research/')}>
+            <Icon name="arrowRight" size="1em" /> Research
+          </a>
+          {
+            hasCv ? (
+              <a class="btn" href={url(site.cvPdf)}>
+                <Icon name="pdf" size="1em" /> Download CV
+              </a>
+            ) : (
+              <a class="btn" href={url('/cv/')}>
+                <Icon name="doc" size="1em" /> CV
+              </a>
+            )
+          }
+        </div>
+
+        <ul class="hero__links">
+          {
+            socialLinks.map((l) => (
+              <li>
+                <a href={l.href} rel="me noopener">
+                  <Icon name={l.icon} size="1.05rem" />
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THEMES ================= -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What I work on</p>
+      <div class="cards">
+        {themes.map((t, i) => <ThemeCard entry={t} eager={i === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SELECTED WORK ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Selected work</p>
+        <a class="section__all" href={url('/publications/')}>
+          All publications <Icon name="arrowRight" size="0.9em" />
+        </a>
+      </div>
+      <div class="pubs">
+        {selected.map((p) => <PublicationEntry entry={p} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECENT ================= -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Recent</p>
+      <ul class="recent">
+        {
+          recent.map((r) => (
+            <li class="recent__item">
+              <span class="recent__kind">{r.kind}</span>
+              <a class="recent__title" href={r.href}>
+                {r.title}
+              </a>
+              <span class="recent__meta">
+                {r.meta} · {fmt.format(r.date)}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="recent__more">
+        <a href={url('/talks/')}>Talks</a>
+        <a href={url('/writing/')}>Writing</a>
+        <a href={url('/software/')}>Software</a>
+        <a href={url('/visuals/')}>Visuals</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* --- Hero --- */
+  .hero {
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .hero__portrait img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .hero__text h1 {
+    font-size: var(--step-5);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__tagline {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: var(--leading-snug);
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  .hero__tagline strong {
+    font-weight: 600;
+  }
+
+  .hero__affil {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-4);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+  }
+
+  .hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .hero__links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* --- Section heads --- */
+  .section__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .section__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+  }
+
+  .section__all:hover {
+    text-decoration: underline;
+  }
+
+  /* --- Theme cards --- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+
+  /* --- Selected publications --- */
+  .pubs > :global(.pub:last-child) {
+    border-bottom: 0;
+  }
+
+  /* --- Recent feed --- */
+  .recent {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .recent__item {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  .recent__kind {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .recent__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .recent__title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .recent__meta {
+    grid-column: 2;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+
+  .recent__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 60rem) {
+    .cards {
+      grid-template-columns: 1fr;
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .hero__portrait {
+      max-width: 140px;
+    }
+
+    .hero__tagline {
+      max-width: none;
+    }
+
+    .recent__item {
+      grid-template-columns: 1fr;
+    }
+
+    .recent__meta {
+      grid-column: 1;
+    }
+  }
+</style>

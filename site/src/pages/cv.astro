@@ -1,0 +1,532 @@
+---
+import { getCollection } from 'astro:content';
+
+import Page from '../layouts/Page.astro';
+import AuthorList from '../components/AuthorList.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+import { publicFileExists } from '../lib/publicFile';
+import {
+  awards,
+  certifications,
+  education,
+  experience,
+  grants,
+  languages,
+  service,
+  skills,
+  summary,
+} from '../data/cv';
+
+// Publications and talks come from the collections, so the CV never drifts
+// from the rest of the site.
+const publications = (await getCollection('publications')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const talks = (await getCollection('talks'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const teaching = await getCollection('teaching');
+
+const mentoring = teaching
+  .filter((t) => t.data.kind === 'mentoring')
+  .sort((a, b) => b.data.order - a.data.order);
+const courses = teaching
+  .filter((t) => t.data.kind === 'course' || t.data.kind === 'workshop')
+  .sort((a, b) => b.data.order - a.data.order);
+const outreach = teaching
+  .filter((t) => t.data.kind === 'outreach')
+  .sort((a, b) => b.data.order - a.data.order);
+
+const fmtMY = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
+const hasCv = publicFileExists(site.cvPdf);
+---
+
+<Page title="Curriculum vitae" width="wide" description={summary}>
+  <div class="actions">
+    {
+      hasCv && (
+        <a class="btn btn--primary" href={url(site.cvPdf)}>
+          <Icon name="pdf" size="1em" /> Download PDF
+        </a>
+      )
+    }
+    <a class="btn" href={site.links.scholar}>
+      <Icon name="scholar" size="1em" /> Google Scholar
+    </a>
+    <a class="btn" href={site.links.orcid}>
+      <Icon name="orcid" size="1em" /> ORCID
+    </a>
+  </div>
+
+  <section class="cv-section">
+    <h2>Summary</h2>
+    <p class="summary">{summary}</p>
+  </section>
+
+  <section class="cv-section">
+    <h2>Education</h2>
+    <ul class="rows">
+      {
+        education.map((e) => (
+          <li class="row">
+            <div>
+              <h3>{e.degree}</h3>
+              <p class="row__sub">{e.institution}</p>
+              {e.detail && <p class="row__detail">{e.detail}</p>}
+            </div>
+            <p class="row__when">{e.years}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cv-section">
+    <h2>Experience</h2>
+    <ul class="rows">
+      {
+        experience.map((job) => (
+          <li class="row">
+            <div>
+              <h3>
+                {job.title}
+                {job.current && <span class="badge">current</span>}
+              </h3>
+              <p class="row__sub">
+                {job.institution} · {job.location}
+              </p>
+              <p class="row__detail">{job.summary}</p>
+              {job.supervisor && <p class="row__detail">Supervisor: {job.supervisor}</p>}
+              <ul class="bullets">
+                {job.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </div>
+            <p class="row__when">{job.dates}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cv-section">
+    <h2>Publications</h2>
+    <p class="note">
+      Full list with abstracts and contribution notes on the{' '}
+      <a href={url('/publications/')}>publications page</a>.
+    </p>
+    <ol class="pubs">
+      {
+        publications.map((p) => (
+          <li class="pubs__item">
+            <AuthorList authors={p.data.authors} />
+            <p class="pubs__title">
+              <a href={url(`/publications/${p.id}/`)}>{p.data.title}</a>
+            </p>
+            <p class="pubs__venue">
+              <em>{p.data.venue}</em> ({p.data.date.getFullYear()})
+              {p.data.doi && <span> · doi:{p.data.doi}</span>}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="cv-section">
+    <h2>Talks & presentations</h2>
+    <ul class="rows">
+      {
+        talks.map((t) => (
+          <li class="row row--tight">
+            <div>
+              <h3 class="row__title-sm">{t.data.title}</h3>
+              <p class="row__sub">
+                {t.data.type} — {t.data.event}, {t.data.location}
+              </p>
+            </div>
+            <p class="row__when">{fmtMY.format(t.data.date)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cv-section">
+    <h2>Teaching & mentoring</h2>
+    <p class="note">
+      Detail on the <a href={url('/teaching/')}>teaching &amp; mentoring page</a>.
+    </p>
+
+    <h3 class="sub">Courses</h3>
+    <ul class="rows">
+      {
+        courses.map((c) => (
+          <li class="row row--tight">
+            <div>
+              <h3 class="row__title-sm">{c.data.title}</h3>
+              <p class="row__sub">
+                {c.data.role}
+                {c.data.institution && ` · ${c.data.institution}`}
+              </p>
+            </div>
+            <p class="row__when">{c.data.dates}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="sub">Research mentees ({mentoring.length})</h3>
+    <ul class="rows">
+      {
+        mentoring.map((m) => (
+          <li class="row row--tight">
+            <div>
+              <h3 class="row__title-sm">{m.data.title}</h3>
+              <p class="row__sub">
+                {m.data.role}
+                {m.data.institution && ` · ${m.data.institution}`}
+              </p>
+              {m.data.project && <p class="row__detail">{m.data.project}</p>}
+            </div>
+            <p class="row__when">{m.data.dates}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="sub">Outreach</h3>
+    <ul class="rows">
+      {
+        outreach.map((o) => (
+          <li class="row row--tight">
+            <div>
+              <h3 class="row__title-sm">{o.data.title}</h3>
+              <p class="row__sub">{o.data.role}</p>
+            </div>
+            <p class="row__when">{o.data.dates}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cv-section">
+    <h2>Skills</h2>
+    <div class="skills">
+      {
+        skills.map((group) => (
+          <div class="skills__group">
+            <h3>{group.name}</h3>
+            <ul>
+              {group.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Grants & fellowships</h2>
+    <ul class="rows">
+      {
+        grants.map((g) => (
+          <li class="row row--tight">
+            <div>
+              <h3 class="row__title-sm">{g.name}</h3>
+              <p class="row__sub">{g.funder}</p>
+            </div>
+            <p class="row__when">{g.dates}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cv-section">
+    <h2>Awards</h2>
+    <ul class="rows">
+      {
+        awards.map((a) => (
+          <li class="row row--tight">
+            <div>
+              <h3 class="row__title-sm">{a.name}</h3>
+              <p class="row__sub">{a.detail}</p>
+            </div>
+            <p class="row__when">{a.year}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    service.length > 0 && (
+      <section class="cv-section">
+        <h2>Service</h2>
+        <ul class="rows">
+          {service.map((s) => (
+            <li class="row row--tight">
+              <div>
+                <h3 class="row__title-sm">{s.role}</h3>
+                {s.institution && <p class="row__sub">{s.institution}</p>}
+              </div>
+              <p class="row__when">{s.dates}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="cv-section cv-section--split">
+    <div>
+      <h2>Certifications</h2>
+      <ul class="plain">
+        {
+          certifications.map((c) => (
+            <li>
+              {c.name} — {c.institution} ({c.year})
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <ul class="plain">
+        {
+          languages.map((l) => (
+            <li>
+              {l.language} — {l.level}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .cv-section {
+    margin-bottom: var(--space-8);
+  }
+
+  .cv-section h2 {
+    font-size: var(--step-2);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: var(--space-5);
+  }
+
+  .cv-section--split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-7);
+  }
+
+  .summary {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+
+  .note {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .sub {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+
+  .rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 12rem;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .row--tight {
+    padding-block: var(--space-4);
+  }
+
+  .row h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .row__title-sm {
+    font-size: var(--step-0) !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+  }
+
+  .row__sub {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+  }
+
+  .row__detail {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-faint);
+    margin-top: var(--space-1);
+    max-width: var(--measure);
+  }
+
+  .row__when {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-faint);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-subtle);
+    border-radius: 3px;
+    padding: 0.2em 0.55em;
+  }
+
+  .bullets {
+    margin-top: var(--space-3);
+    padding-left: 1.2em;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+  }
+
+  .bullets li + li {
+    margin-top: var(--space-2);
+  }
+
+  .pubs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: pub;
+  }
+
+  .pubs__item {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pubs__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    margin-top: var(--space-1);
+  }
+
+  .pubs__title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .pubs__title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .pubs__venue {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+    margin-top: var(--space-1);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  .skills__group h3 {
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+  }
+
+  .skills__group ul {
+    padding-left: 1.2em;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .skills__group li + li {
+    margin-top: var(--space-2);
+  }
+
+  .plain {
+    list-style: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .plain li + li {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 48rem) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .row__when {
+      text-align: left;
+    }
+
+    .skills,
+    .cv-section--split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

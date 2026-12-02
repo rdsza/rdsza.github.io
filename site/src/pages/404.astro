@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { nav } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found" noindex>
+  <div class="container container--mid notfound">
+    <p class="notfound__code">404</p>
+    <h1>That page isn’t here</h1>
+    <p class="notfound__text">
+      The link may be out of date. Everything from the previous version of this site
+      redirects automatically, so if you followed an old link and landed here, it is one I
+      missed — try the sections below.
+    </p>
+    <ul class="notfound__nav">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={url(item.href)}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    padding-block: var(--space-10) var(--space-9);
+  }
+
+  .notfound__code {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: var(--space-4);
+  }
+
+  .notfound h1 {
+    font-size: var(--step-4);
+  }
+
+  .notfound__text {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+  }
+
+  .notfound__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-6);
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+  }
+</style>

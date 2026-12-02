@@ -1,0 +1,27 @@
+---
+title: Manifold learning for conformational dynamics
+shortTitle: Manifold learning
+order: 1
+summary: >-
+  Recovering the free-energy landscapes of biomolecules from noisy 2D
+  snapshots, when both the conformation and the orientation of every
+  observation are unknown.
+figure: ./figure.svg
+figureAlt: >-
+  Noisy 2D cryo-EM snapshots on the left are embedded by a diffusion map into a
+  free-energy landscape on the right, showing two basins joined by a
+  minimum-energy path.
+keywords:
+  - diffusion maps
+  - spectral methods
+  - group-quotient manifolds
+  - free-energy landscapes
+---
+
+Biomolecules are not static; they explore a continuous landscape of conformations whose geometry encodes function. Recovering that landscape from cryo-EM data is a fundamentally geometric machine-learning problem: each 2D image is a noisy projection of a 3D molecule in an *unknown* conformation, observed under an *unknown* rotation. The conformational manifold is entangled with the rotational one, and naive nonlinear dimensionality reduction returns embeddings dominated by viewing-direction artifacts rather than biology.
+
+My work here focuses on **density- and geometry-corrected spectral methods** — diffusion maps with group-quotient kernels, metric homogenization for arbitrarily rotated manifolds, and benchmarking strategies that test whether a recovered landscape is faithful or merely plausible. That last point matters more than it sounds: a landscape that looks like a landscape is easy to produce and hard to falsify, which is precisely why the field needed ground-truth benchmarks.
+
+## Where it goes next
+
+Detection alone is insufficient, because these are conformationally dynamic machines. Coupling manifold-based heterogeneity analysis to *in situ* detections would let the conformational state of each detected particle be placed on an energy landscape **within its native cellular context** — a map resolved both spatially and conformationally. See [research vision](/research/#vision) for the full arc.

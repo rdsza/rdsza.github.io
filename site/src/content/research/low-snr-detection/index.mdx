@@ -1,0 +1,33 @@
+---
+title: Detection at the statistical limit
+shortTitle: Low-SNR detection
+order: 2
+summary: >-
+  Finding rare molecular targets inside crowded cells, where the signal sits at
+  the edge of what statistics permits — and pushing the molecular-weight floor
+  downward.
+figure: ./figure.svg
+figureAlt: >-
+  A template is rotated over orientation space and cross-correlated against a
+  cluttered, noisy cellular image; the resulting score trace shows one peak
+  rising above the significance threshold.
+keywords:
+  - 2D template matching
+  - matched filters
+  - peak statistics
+  - in-situ cryo-EM
+---
+
+Finding rare molecular targets in noisy micrographs — especially inside crowded cellular environments — is a detection problem at the limit of what statistics allows. Conventional pipelines pick candidates with heuristic blob detectors and clean up afterwards by classification. The more principled alternative is to treat detection as an **exhaustive matched-filter search over pose, position, and imaging parameters**, with peak statistics supplying calibrated significance rather than a hand-tuned cutoff.
+
+I work on 2D Template Matching (2DTM) in [cisTEM](https://cistem.org/software): improving sensitivity through better noise modeling, reducing search-space cost through rotational quantization, and probing where learned features can complement or replace hand-engineered ones.
+
+## The molecular-weight floor
+
+The central obstacle is that 2DTM detection SNR scales with template mass. In practice this puts a floor at roughly **150 kDa in ice and 300 kDa in ~100 nm lamellae** — which excludes a great many of the factors one actually wants to find. Pushing that boundary downward is the problem I care most about, and it is as much a statistical question as an engineering one: what is the smallest, rarest thing you can claim to have detected, and with what confidence?
+
+## Selected outputs
+
+- *Rotational Quantization — a robust, improved analysis for particle identification in in-situ cryo-EM images.* Talk, Microscopy & Microanalysis 2025; poster, CZ Imaging Institute CryoET Workshop 2025.
+- Technical note: [2D Template Matching in cisTEM](/writing/2d-template-matching/)
+- Active development on [cisTEM](https://cistem.org/software) — see [Software](/software/).
